@@ -1,0 +1,85 @@
+{
+  "raw_rows": 12085,
+  "clean_rows": 11940,
+  "duplicates_removed": 85,
+  "sla_compliance_pct": 63.48,
+  "breach_rate_pct": 36.52,
+  "median_resolution_hours": 71.0,
+  "avg_csat": 3.48,
+  "lowest_sla_department": {
+    "bottleneck_rank": 1,
+    "department": "Transport & Road Infrastructure",
+    "total_tickets": 1364,
+    "breached_tickets": 745,
+    "sla_compliance_pct": 45.38,
+    "avg_resolution_hours": 143.3,
+    "avg_csat": 3.14
+  },
+  "highest_sla_department": {
+    "bottleneck_rank": 8,
+    "department": "Digital Portal & E-District",
+    "total_tickets": 1159,
+    "breached_tickets": 203,
+    "sla_compliance_pct": 82.48,
+    "avg_resolution_hours": 51.4,
+    "avg_csat": 3.82
+  },
+  "statistical_tests": {
+    "mannwhitney_u": 8005773.0,
+    "mannwhitney_p": 1.712904529295311e-63,
+    "csc_median_hours": 88.1,
+    "web_median_hours": 63.2,
+    "chi2_channel_sla": 553.52,
+    "chi2_p": 1.201807474142542e-119,
+    "chi2_dof": 3,
+    "spearman_res_vs_csat": -0.5219,
+    "spearman_p": 0.0
+  },
+  "tfidf_routing": {
+    "vocab_size": 206,
+    "test_samples": 2388,
+    "routing_accuracy_pct": 100.0,
+    "top_breach_terms": [
+      {
+        "term": "pending",
+        "tfidf_lift": 0.0213
+      },
+      {
+        "term": "office",
+        "tfidf_lift": 0.0173
+      },
+      {
+        "term": "land",
+        "tfidf_lift": 0.0113
+      },
+      {
+        "term": "murshidabad",
+        "tfidf_lift": 0.0111
+      },
+      {
+        "term": "revenue",
+        "tfidf_lift": 0.0106
+      },
+      {
+        "term": "tehsil",
+        "tfidf_lift": 0.0106
+      },
+      {
+        "term": "demarcation",
+        "tfidf_lift": 0.0106
+      },
+      {
+        "term": "boundary",
+        "tfidf_lift": 0.0106
+      },
+      {
+        "term": "busy",
+        "tfidf_lift": 0.01
+      },
+      {
+        "term": "crossing",
+        "tfidf_lift": 0.01
+      }
+    ]
+  }
+}

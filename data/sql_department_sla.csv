@@ -1,0 +1,9 @@
+bottleneck_rank,department,total_tickets,breached_tickets,sla_compliance_pct,avg_resolution_hours,avg_csat
+1,Transport & Road Infrastructure,1364,745,45.38,143.3,3.14
+2,Land Records & Revenue,1534,812,47.07,192.2,3.16
+3,Social Welfare & Pensions,1091,502,53.99,153.6,3.3
+4,Ration & Food Civil Supplies,1464,512,65.03,112.2,3.52
+5,Municipal Water & Sanitation,2003,672,66.45,67.0,3.55
+6,Public Health & Hospitals,1412,466,67.0,44.5,3.53
+7,Electricity & Power Distribution,1913,449,76.53,38.0,3.72
+8,Digital Portal & E-District,1159,203,82.48,51.4,3.82

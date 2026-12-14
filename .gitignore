@@ -1,0 +1,8 @@
+# Ignore Python cache, environments, and OS files
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+.DS_Store
+Thumbs.db

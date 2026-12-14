@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>e-Governance Public Grievance &amp; SLA MIS Dashboard</title>
+  <style>
+    :root { --bg:#f8fafc; --card:#ffffff; --ink:#0f172a; --muted:#475569; --accent:#1d4ed8; --border:#e2e8f0; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family: "Segoe UI", Arial, sans-serif; background:var(--bg); color:var(--ink); padding:24px; }
+    .wrap { max-width:1180px; margin:0 auto; }
+    h1 { margin:0 0 6px; font-size:24px; }
+    .sub { color:var(--muted); margin:0 0 20px; font-size:14px; }
+    .kpis { display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:14px; margin-bottom:22px; }
+    .kpi { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:16px; }
+    .kpi span { font-size:12px; color:var(--muted); text-transform:uppercase; letter-spacing:.04em; }
+    .kpi strong { display:block; font-size:24px; margin-top:6px; color:var(--accent); }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(460px, 1fr)); gap:16px; margin-bottom:22px; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:16px; }
+    .card h2 { margin:0 0 12px; font-size:16px; }
+    .card img { width:100%; height:auto; border-radius:6px; }
+    table { width:100%; border-collapse:collapse; font-size:13px; }
+    th, td { text-align:left; padding:9px 10px; border-bottom:1px solid var(--border); }
+    th { background:#f1f5f9; font-weight:600; }
+    input { padding:8px 12px; border:1px solid var(--border); border-radius:6px; width:280px; margin-bottom:12px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Public Grievance &amp; e-Governance SLA MIS Dashboard</h1>
+    <p class="sub">SQLite + Python EDA + Statistical Hypothesis Testing + TF-IDF Auto-Routing | Abhishek Kumar</p>
+
+    <div class="kpis">
+      <div class="kpi"><span>Clean Tickets Analyzed</span><strong>11,940</strong></div>
+      <div class="kpi"><span>Overall SLA Compliance</span><strong>63.48%</strong></div>
+      <div class="kpi"><span>Median Resolution Time</span><strong>71.0 hrs</strong></div>
+      <div class="kpi"><span>TF-IDF Routing Accuracy</span><strong>100.0%</strong></div>
+      <div class="kpi"><span>Avg Citizen CSAT</span><strong>3.48 / 5.0</strong></div>
+    </div>
+
+    <div class="grid">
+      <div class="card"><h2>Monthly Volume &amp; SLA Breach Trend</h2><img src="../figures/monthly_grievance_trend.png" alt="Monthly trend" /></div>
+      <div class="card"><h2>Department SLA Compliance</h2><img src="../figures/department_sla_performance.png" alt="Department SLA" /></div>
+      <div class="card"><h2>Channel Resolution Distribution</h2><img src="../figures/channel_resolution_boxplot.png" alt="Channel boxplot" /></div>
+      <div class="card"><h2>Top Breach Keyword Drivers (TF-IDF)</h2><img src="../figures/complaint_keyword_drivers.png" alt="TF-IDF keywords" /></div>
+    </div>
+
+    <div class="card" style="margin-bottom:18px;">
+      <h2>Department Bottleneck Ranking (from SQLite)</h2>
+      <input type="text" id="deptSearch" placeholder="Filter department..." onkeyup="filterTable('deptSearch','deptTable')" />
+      <table id="deptTable">
+        <thead><tr><th>Rank</th><th>Department</th><th>Tickets</th><th>Breached</th><th>SLA Compliance</th><th>Avg Hours</th><th>Avg CSAT</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Transport & Road Infrastructure</td><td>1364</td><td>745</td><td>45.38%</td><td>143.3</td><td>3.14</td></tr><tr><td>2</td><td>Land Records & Revenue</td><td>1534</td><td>812</td><td>47.07%</td><td>192.2</td><td>3.16</td></tr><tr><td>3</td><td>Social Welfare & Pensions</td><td>1091</td><td>502</td><td>53.99%</td><td>153.6</td><td>3.3</td></tr><tr><td>4</td><td>Ration & Food Civil Supplies</td><td>1464</td><td>512</td><td>65.03%</td><td>112.2</td><td>3.52</td></tr><tr><td>5</td><td>Municipal Water & Sanitation</td><td>2003</td><td>672</td><td>66.45%</td><td>67.0</td><td>3.55</td></tr><tr><td>6</td><td>Public Health & Hospitals</td><td>1412</td><td>466</td><td>67.0%</td><td>44.5</td><td>3.53</td></tr><tr><td>7</td><td>Electricity & Power Distribution</td><td>1913</td><td>449</td><td>76.53%</td><td>38.0</td><td>3.72</td></tr><tr><td>8</td><td>Digital Portal & E-District</td><td>1159</td><td>203</td><td>82.48%</td><td>51.4</td><td>3.82</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h2>Intake Channel Performance</h2>
+        <table>
+          <thead><tr><th>Channel</th><th>Tickets</th><th>Share</th><th>Avg Hrs</th><th>Breach %</th></tr></thead>
+          <tbody>
+            <tr><td>CSC Centre</td><td>2537</td><td>21.25%</td><td>120.1</td><td>54.39%</td></tr><tr><td>Helpline 1905</td><td>1397</td><td>11.7%</td><td>104.1</td><td>43.52%</td></tr><tr><td>Mobile App</td><td>2897</td><td>24.26%</td><td>90.7</td><td>32.0%</td></tr><tr><td>Web Portal</td><td>5109</td><td>42.79%</td><td>85.8</td><td>28.3%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card">
+        <h2>Top High-Risk District × Department Hotspots</h2>
+        <table>
+          <thead><tr><th>District</th><th>Department</th><th>Tickets</th><th>Breach %</th></tr></thead>
+          <tbody>
+            <tr><td>Bankura</td><td>Land Records & Revenue</td><td>114</td><td>65.79%</td></tr><tr><td>Malda</td><td>Municipal Water & Sanitation</td><td>151</td><td>45.7%</td></tr><tr><td>Murshidabad</td><td>Transport & Road Infrastructure</td><td>104</td><td>65.38%</td></tr><tr><td>Paschim Medinipur</td><td>Municipal Water & Sanitation</td><td>144</td><td>46.53%</td></tr><tr><td>Malda</td><td>Land Records & Revenue</td><td>98</td><td>66.33%</td></tr><tr><td>Murshidabad</td><td>Land Records & Revenue</td><td>100</td><td>64.0%</td></tr><tr><td>Malda</td><td>Transport & Road Infrastructure</td><td>103</td><td>61.17%</td></tr><tr><td>Murshidabad</td><td>Municipal Water & Sanitation</td><td>118</td><td>53.39%</td></tr><tr><td>Birbhum</td><td>Land Records & Revenue</td><td>94</td><td>65.96%</td></tr><tr><td>Paschim Medinipur</td><td>Land Records & Revenue</td><td>100</td><td>61.0%</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <script>
+    function filterTable(inputId, tableId) {
+      const q = document.getElementById(inputId).value.toLowerCase();
+      document.querySelectorAll(`#${tableId} tbody tr`).forEach(tr => {
+        tr.style.display = tr.textContent.toLowerCase().includes(q) ? '' : 'none';
+      });
+    }
+  </script>
+</body>
+</html>
